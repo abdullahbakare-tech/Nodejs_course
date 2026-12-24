@@ -16,9 +16,13 @@ app.get("/", (req, res) => {
   // res.send('<p>Home</p>');
   //   res.sendFile('./index.html', {root:__dirname})
   const blogs = [
-    { title: "mario", snippet: "justice is king" },
-    { title: "mario", snippet: "justice is king" },
-    { title: "mario", snippet: "justice is king" },
+    {
+      title: "mario",
+      snippet:
+        "Contrary to popular belief, Lorem Ipsum is not simply random text....",
+    },
+    { title: "mario", snippet: "justice is king..." },
+    { title: "mario", snippet: "justice is king..." },
   ];
   res.render("index", { title: "Home", blogs: blogs });
 });
