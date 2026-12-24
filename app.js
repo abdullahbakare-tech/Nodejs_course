@@ -15,22 +15,22 @@ app.listen(3000, () => {
 app.get("/", (req, res) => {
   // res.send('<p>Home</p>');
   //   res.sendFile('./index.html', {root:__dirname})
-  res.render(index);
+  res.render("index");
 });
 
 app.get("/about", (req, res) => {
-  res.sendFile("./about.html", { root: __dirname });
+  res.render("about");
 });
 
-//redirect
-app.get("/about-us", (req, res) => {
-  res.redirect("./about");
-});
+app.get('/blogs/create', (req, res)=>{
+    res.render('create')
+})
 
 //404 Page. Must come in last
 app.use((req, res) => {
-  res.status(404).sendFile("./404.html", { root: __dirname });
+  res.status(404).render("404");
 });
+
 // app.get("/", (req, res) => {
 //   res.send(`
 //   <div style="padding: 2px 20px; font-family: system-ui">
