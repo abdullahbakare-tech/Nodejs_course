@@ -15,20 +15,25 @@ app.listen(3000, () => {
 app.get("/", (req, res) => {
   // res.send('<p>Home</p>');
   //   res.sendFile('./index.html', {root:__dirname})
-  res.render("index");
+  const blogs = [
+    { title: "mario", snippet: "justice is king" },
+    { title: "mario", snippet: "justice is king" },
+    { title: "mario", snippet: "justice is king" },
+  ];
+  res.render("index", { title: "Home", blogs: blogs });
 });
 
 app.get("/about", (req, res) => {
-  res.render("about");
+  res.render("about", { title: "About" });
 });
 
-app.get('/blogs/create', (req, res)=>{
-    res.render('create')
-})
+app.get("/blogs/create", (req, res) => {
+  res.render("create", { title: "Create Blog" });
+});
 
 //404 Page. Must come in last
 app.use((req, res) => {
-  res.status(404).render("404");
+  res.status(404).render("404", { title: "404" });
 });
 
 // app.get("/", (req, res) => {
